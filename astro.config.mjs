@@ -37,8 +37,6 @@ function collectLastmods(dir, urlFor) {
 function buildLastmodMap() {
   const contentDir = path.resolve('./src/content');
   return {
-    ...collectLastmods(path.join(contentDir, 'blog', 'en'), (slug) => `/writing/en/${slug}/`),
-    ...collectLastmods(path.join(contentDir, 'blog', 'id'), (slug) => `/writing/id/${slug}/`),
     ...collectLastmods(path.join(contentDir, 'thoughts', 'en'), (slug) => `/garden/thoughts/en/${slug}/`),
     ...collectLastmods(path.join(contentDir, 'thoughts', 'id'), (slug) => `/garden/thoughts/id/${slug}/`),
     ...collectLastmods(path.join(contentDir, 'case-studies'), (slug) => `/case-studies/${slug}/`),

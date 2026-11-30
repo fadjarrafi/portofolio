@@ -1,0 +1,9 @@
+# Cloudflare Pages redirects. First match wins.
+
+# Writing moved to its own blog on 2026-11-30, same slugs, English only.
+/writing/:lang/:slug/  https://principle.fadjarrafi.my.id/posts/:slug  301
+/writing/:lang/:slug   https://principle.fadjarrafi.my.id/posts/:slug  301
+/writing               https://principle.fadjarrafi.my.id/posts        301
+/writing/*             https://principle.fadjarrafi.my.id/posts        301
+# The feed only ever carried writing.
+/rss.xml               https://principle.fadjarrafi.my.id/rss.xml      301
