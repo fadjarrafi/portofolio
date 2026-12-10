@@ -30,7 +30,7 @@ Urutan kejadian:
 1. Apex aktif lebih dulu lewat alur CNAME, saat zone masih di akun teman. Domain terdaftar di
    Hostinger dengan nameserver `lola`/`valentin.ns.cloudflare.com`.
 2. Zone dihapus dari akun teman dan ditambahkan ke akun sendiri; nameserver diperbarui dari akun
-   sendiri. Pasangan nameserver tetap `lola`/`valentin`, tetapi SOA serial berubah.
+   sendiri. Nameserver zone sekarang `boyd`/`dana.ns.cloudflare.com` (dicek 2026-12-10).
 
 Keadaan sekarang:
 - Project Pages `portofolio` (alamat `portofolio-bwa.pages.dev`; `portofolio.pages.dev` sudah dipakai
@@ -59,11 +59,15 @@ cocokkan dengan ekspor atau tangkapan layar zone lama di akun teman bila domain 
 
 Temuan terbuka:
 
-- [ ] **`www` belum berfungsi.** `https://www.fadjarrafi.my.id/` gagal di TLS handshake dan
+- [x] **`www` belum berfungsi.** `https://www.fadjarrafi.my.id/` gagal di TLS handshake dan
   `http://www...` menjawab 409. Record `www` (CNAME ke apex, proxied) sudah ada, jadi kemungkinan
   sertifikat/propagasi belum selesai atau rule belum ada. Langkah: (a) tunggu beberapa menit lalu
   cek ulang; (b) buat Redirect Rule `www` → apex (bagian 6); (c) bila masih gagal, tambahkan
   `www.fadjarrafi.my.id` sebagai custom domain kedua di project Pages dan sesuaikan recordnya.
+  *2026-12-10: selesai lewat langkah (b). Sebelumnya `www` menjawab 522. Single Redirect
+  `www to apex`: `(http.host eq "www.fadjarrafi.my.id")` →
+  `concat("https://fadjarrafi.my.id", http.request.uri.path)`, 301, query string dipertahankan.
+  Custom domain kedua di Pages tidak diperlukan.*
 - [ ] **Record apex berupa A/AAAA ke IP tetap.** Isinya sama dengan IP `portofolio-bwa.pages.dev`
   saat dicek, kemungkinan hasil impor otomatis saat zone ditambahkan. IP edge Cloudflare bisa
   berubah dan record statis tidak ikut. Ganti keempat record dengan satu CNAME `@` →

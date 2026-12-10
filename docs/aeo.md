@@ -42,7 +42,8 @@ repo blog tersebut. Repo ini cukup menjadi sumber kanonis untuk identitas dan ca
 - [ ] **Bing Webmaster Tools.** Daftarkan situs dan kirim sitemap. ChatGPT search dan Copilot
   memakai indeks Bing. Aktifkan IndexNow bila tersedia di Cloudflare (Crawler Hints).
 - [ ] **Rich Results Test / Schema Validator.** Cek beranda dan satu case study setelah deploy.
-- [ ] **Sisa dari `personal-branding-perbaikan-seo-kanonis.md`:** redirect `www` dan HTTP→HTTPS.
+- [x] **Sisa dari `personal-branding-perbaikan-seo-kanonis.md`:** redirect `www` dan HTTP→HTTPS.
+  *Selesai 2026-12-10.*
 - [ ] **Repo blog `principle.fadjarrafi.my.id`.** Pakai `@id` yang sama untuk author
   (`https://fadjarrafi.my.id/#person`, `url` ke beranda ini), tambahkan llms.txt, dan beri setiap
   artikel definisi singkat di paragraf pertama. Pertanyaan konsep teknis paling mungkin dikutip

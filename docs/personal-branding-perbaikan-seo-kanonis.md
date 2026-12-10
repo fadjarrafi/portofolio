@@ -17,16 +17,19 @@ sama dengan `og:url`. URL tanpa trailing slash sudah 301 ke versi dengan slash.
 
 ## Yang perlu diperbaiki
 
-- [ ] **Redirect HTTP ke HTTPS.** `http://fadjarrafi.my.id/` dan semua halaman lain menjawab 200
+- [x] **Redirect HTTP ke HTTPS.** `http://fadjarrafi.my.id/` dan semua halaman lain menjawab 200
   tanpa redirect. Pasang 301 ke HTTPS di level server atau host agar berlaku untuk semua path.
+  *2026-12-10: sudah 301 ke `https://` di edge Cloudflare (Pages).*
 - [x] **`x-default` hreflang tidak konsisten.** Halaman EN menunjuk `x-default` ke URL EN, halaman
   ID menunjuk ke URL ID. Semua halaman dalam satu grup hreflang harus menyatakan `x-default` yang
   sama. Pilih satu bahasa, misalnya EN, lalu perbaiki di template artikel `writing`.
 - [x] **Canonical di halaman 404 (prioritas rendah).** Path yang tidak ada menampilkan 404 dengan
   `<link rel="canonical" href="https://fadjarrafi.my.id/404/">`. Halaman ini sudah memakai
   `noindex,nofollow`, jadi dampaknya kecil. Hapus canonical saja agar sinyalnya tidak bertentangan.
-- [ ] **`www.fadjarrafi.my.id` menjawab 404.** Arahkan dengan 301 ke domain tanpa `www`.
+- [x] **`www.fadjarrafi.my.id` menjawab 404.** Arahkan dengan 301 ke domain tanpa `www`.
   Ini butuh DNS record untuk `www` dan aturan redirect.
+  *2026-12-10: Single Redirect `www to apex` dipasang (301, path dan query string dipertahankan).
+  `https://www.fadjarrafi.my.id/case-studies/?x=1` → `https://fadjarrafi.my.id/case-studies/?x=1`.*
 
 ## Sitemap
 
