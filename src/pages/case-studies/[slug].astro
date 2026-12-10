@@ -5,6 +5,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Nav from '../../components/Nav.astro';
 import { formatDate } from '../../utils/format';
 import { calculateReadingTime } from '../../utils/posts';
+import { personRef, WEBSITE_ID } from '../../utils/identity';
 
 export async function getStaticPaths() {
   const entries = await getCollection('case-studies');
@@ -21,15 +22,26 @@ const readingTime = calculateReadingTime(entry.body ?? '');
 const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://fadjarrafi.my.id';
 const ogImage = entry.data.image ?? `${siteUrl}/og-image.png`;
 
-const jsonLd = JSON.stringify({
-  '@context': 'https://schema.org',
-  '@type': 'Article',
-  headline: entry.data.title,
-  datePublished: entry.data.publishedAt,
-  description: entry.data.summary,
-  image: ogImage,
-  url: `${siteUrl}/case-studies/${entry.id}`,
-});
+const pageUrl = `${siteUrl}/case-studies/${entry.id.replace(/\.mdx?$/, '')}/`;
+
+const jsonLd = [
+  {
+    '@type': 'Article',
+    '@id': `${pageUrl}#article`,
+    headline: entry.data.title,
+    description: entry.data.summary,
+    datePublished: entry.data.publishedAt,
+    dateModified: entry.data.updated ?? entry.data.publishedAt,
+    image: ogImage,
+    url: pageUrl,
+    mainEntityOfPage: pageUrl,
+    inLanguage: 'en',
+    author: personRef,
+    publisher: personRef,
+    isPartOf: { '@id': WEBSITE_ID },
+    ...(entry.data.topics?.length && { keywords: entry.data.topics.join(', ') }),
+  },
+];
 ---
 
 <BaseLayout
@@ -38,12 +50,11 @@ const jsonLd = JSON.stringify({
   ogImage={ogImage}
   publishedAt={entry.data.publishedAt}
   type="article"
+  jsonLd={jsonLd}
 >
   <Nav />
 
   <section class="max-w-4xl mx-auto px-6 pb-16">
-    <script type="application/ld+json" set:html={jsonLd} />
-
     <div class="scroll-animate">
       <a
         href="/case-studies/"
@@ -66,7 +77,15 @@ const jsonLd = JSON.stringify({
         <p class="text-neutral-600 dark:text-neutral-400 mb-4">{entry.data.summary}</p>
 
         <div class="flex flex-wrap items-center gap-3 text-sm text-neutral-600 dark:text-neutral-400">
+          <span>By <a href="/" rel="author" class="hover:underline">Fadjar Rafi</a></span>
+          <span>·</span>
           <time datetime={entry.data.publishedAt}>{formatDate(entry.data.publishedAt)}</time>
+          {entry.data.updated && (
+            <>
+              <span>·</span>
+              <span>Updated <time datetime={entry.data.updated}>{formatDate(entry.data.updated)}</time></span>
+            </>
+          )}
           {entry.data.client && <><span>·</span><span>Client: {entry.data.client}</span></>}
           {entry.data.role && <><span>·</span><span>Role: {entry.data.role}</span></>}
           {entry.data.duration && <><span>·</span><span>{entry.data.duration}</span></>}

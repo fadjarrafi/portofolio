@@ -5,11 +5,23 @@ import WorkExperience from '../components/WorkExperience.astro';
 import FeaturedCaseStudies from '../components/FeaturedCaseStudies.astro';
 import FeaturedPosts from '../components/FeaturedPosts.astro';
 import PipelineDiagram from '../components/PipelineDiagram.astro';
+import { PERSON_ID, SITE_URL } from '../utils/identity';
+
+const jsonLd = [
+  {
+    '@type': 'ProfilePage',
+    '@id': `${SITE_URL}/#profile`,
+    url: `${SITE_URL}/`,
+    name: 'Fadjar Rafi, Fullstack Developer',
+    mainEntity: { '@id': PERSON_ID },
+  },
+];
 ---
 
 <BaseLayout
   title="Fadjar Rafi, Fullstack Developer"
   description="Fadjar Rafi — fullstack developer building Laravel/Vue storefronts with live payment flows and AI-powered retrieval-augmented systems on FastAPI and Qdrant."
+  jsonLd={jsonLd}
 >
   <section>
     <Nav />

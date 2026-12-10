@@ -74,6 +74,7 @@ Custom MDX components are passed via `<Content components={{ YouTube }} />` in p
 - Related posts computed in `src/utils/posts.ts` by shared topics with relevance scoring
 - Interactive components (search, TOC) use vanilla JS — no React runtime in output
 - Scroll animations use CSS + global IntersectionObserver in `BaseLayout.astro`
+- Identity (name, job title, `sameAs`) lives in `src/utils/identity.ts`; `BaseLayout` emits one JSON-LD `@graph` (WebSite + Person) and pages add their own nodes via the `jsonLd` prop. `/llms.txt` and `/llms-full.txt` are generated from the collections. See `docs/aeo.md`.
 - Static data files (`experiences.json`, `concepts.json`, `library.json`) are read at build time with `fs.readFileSync` from `public/data/`
 
 ### Analytics
