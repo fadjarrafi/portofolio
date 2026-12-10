@@ -9,6 +9,7 @@ import { formatDate } from '../../../../utils/format';
 import { calculateReadingTime, getGrowthStage, getRelatedPosts } from '../../../../utils/posts';
 import type { PostType, GrowthStage } from '../../../../utils/posts';
 import YouTube from '../../../../components/YouTube.astro';
+import { personRef, WEBSITE_ID } from '../../../../utils/identity';
 
 export async function getStaticPaths() {
   const entries = await getCollection('thoughts');
@@ -55,17 +56,26 @@ const typeEmojis: Record<PostType, string> = {
 };
 const stageEmojis: Record<GrowthStage, string> = { seed: '🌱', sapling: '🌿', tree: '🌳' };
 
-const jsonLd = JSON.stringify({
-  '@context': 'https://schema.org',
-  '@type': 'BlogPosting',
-  headline: entry.data.title,
-  datePublished: entry.data.publishedAt,
-  dateModified: entry.data.updated ?? entry.data.publishedAt,
-  description: entry.data.summary,
-  image: ogImage,
-  url: `${siteUrl}/garden/thoughts/${lang}/${slug}`,
-  author: { '@type': 'Person', name: 'Fadjar Rafi' },
-});
+const pageUrl = `${siteUrl}/garden/thoughts/${lang}/${slug}/`;
+
+const jsonLd = [
+  {
+    '@type': 'BlogPosting',
+    '@id': `${pageUrl}#article`,
+    headline: entry.data.title,
+    description: entry.data.summary,
+    datePublished: entry.data.publishedAt,
+    dateModified: entry.data.updated ?? entry.data.publishedAt,
+    image: ogImage,
+    url: pageUrl,
+    mainEntityOfPage: pageUrl,
+    inLanguage: lang,
+    author: personRef,
+    publisher: personRef,
+    isPartOf: { '@id': WEBSITE_ID },
+    ...(entry.data.topics?.length && { keywords: entry.data.topics.join(', ') }),
+  },
+];
 ---
 
 <BaseLayout
@@ -77,11 +87,11 @@ const jsonLd = JSON.stringify({
   lang={lang as 'en' | 'id'}
   translationUrl={hasTranslation ? `/garden/thoughts/${targetLang}/${translationSlug}/` : undefined}
   translationLang={hasTranslation ? (targetLang as 'en' | 'id') : undefined}
+  jsonLd={jsonLd}
 >
   <Nav />
 
   <section class="max-w-6xl mx-auto px-6 pb-16">
-    <script type="application/ld+json" set:html={jsonLd} />
 
     <div class="scroll-animate">
       <a
@@ -104,6 +114,8 @@ const jsonLd = JSON.stringify({
         </div>
 
         <div class="flex flex-wrap items-center gap-3 text-sm text-neutral-600 dark:text-neutral-400">
+          <span>By <a href="/" rel="author" class="hover:underline">Fadjar Rafi</a></span>
+          <span>·</span>
           <time datetime={entry.data.publishedAt}>{formatDate(entry.data.publishedAt)}</time>
           <span>·</span>
           <span>{readingTime} min read</span>

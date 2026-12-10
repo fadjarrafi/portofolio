@@ -24,6 +24,7 @@ const caseStudies = defineCollection({
   schema: z.object({
     title: z.string(),
     publishedAt: z.string(),
+    updated: z.string().optional(),
     summary: z.string().optional(),
     image: z.string().optional(),
     featured: z.boolean().optional(),
