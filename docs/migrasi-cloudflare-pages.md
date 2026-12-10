@@ -45,13 +45,13 @@ Keadaan sekarang:
   `noindex`, tanpa canonical; `robots.txt`, `rss.xml`, dan kedua sitemap 200 dengan satu
   Content-Type.
 
-Record DNS zone sekarang (6 dari 200):
+Record DNS zone sekarang (4 record, dicek 2026-12-10):
 
 | Tipe | Nama | Isi | Proxy |
 | --- | --- | --- | --- |
-| A | `@` | `172.66.44.214`, `172.66.47.42` | ya |
-| AAAA | `@` | `2606:4700:310c::ac42:2f2a`, `2606:4700:310c::ac42:2cd6` | ya |
-| CNAME | `www` | `fadjarrafi.my.id` | ya |
+| CNAME | `@` | `portofolio-bwa.pages.dev` | ya |
+| CNAME | `principle` | `first-principle-1tg.pages.dev` | ya |
+| CNAME | `www` | `fadjarrafi.my.id` (di-redirect ke apex oleh rule `www to apex`) | ya |
 | TXT | `@` | `google-site-verification=...` (verifikasi GSC) | DNS only |
 
 Tidak ada MX, SPF, DKIM, atau DMARC. Belum diketahui apakah zone lama punya record email;
@@ -68,11 +68,13 @@ Temuan terbuka:
   `www to apex`: `(http.host eq "www.fadjarrafi.my.id")` →
   `concat("https://fadjarrafi.my.id", http.request.uri.path)`, 301, query string dipertahankan.
   Custom domain kedua di Pages tidak diperlukan.*
-- [ ] **Record apex berupa A/AAAA ke IP tetap.** Isinya sama dengan IP `portofolio-bwa.pages.dev`
+- [x] **Record apex berupa A/AAAA ke IP tetap.** Isinya sama dengan IP `portofolio-bwa.pages.dev`
   saat dicek, kemungkinan hasil impor otomatis saat zone ditambahkan. IP edge Cloudflare bisa
   berubah dan record statis tidak ikut. Ganti keempat record dengan satu CNAME `@` →
   `portofolio-bwa.pages.dev` (proxied; Cloudflare meratakan CNAME di apex). Lakukan saat jam
   sepi, lalu cek `https://fadjarrafi.my.id/` dan status custom domain di Pages.
+  *2026-12-10: apex sudah berupa satu CNAME `@` → `portofolio-bwa.pages.dev` (proxied); tidak ada
+  lagi record A/AAAA.*
 - [ ] **Record email.** Putuskan apakah domain perlu email; bila ya, buat ulang MX/SPF/DKIM/DMARC.
 - [ ] **GSC.** Pastikan property masih terverifikasi (TXT ada), kirim ulang sitemap, validasi
   ulang (bagian 10).
