@@ -1,6 +1,13 @@
 ---
-// Writing lives on its own blog; the home page only points there.
-const BLOG_URL = 'https://principle.fadjarrafi.my.id';
+// Writing lives on its own blog. The home page lists its latest posts, read from the
+// blog's RSS feed at build time, so readers and crawlers can reach each post directly.
+import { BLOG_URL } from '../utils/identity';
+import { getLatestBlogPosts } from '../utils/blog-feed';
+
+const posts = await getLatestBlogPosts(5);
+
+const formatPostDate = (date: Date) =>
+  date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 ---
 
 <div>
@@ -21,4 +28,21 @@ const BLOG_URL = 'https://principle.fadjarrafi.my.id';
       Fundamentals that carry across technologies, taken apart until nothing is left to assume.
     </p>
   </a>
+  {posts.length > 0 && (
+    <ul class="scroll-animate mt-2" data-delay="150">
+      {posts.map((post) => (
+        <li>
+          <a href={post.url} class="group flex items-baseline justify-between gap-4 py-2">
+            <span class="text-sm text-neutral-800 dark:text-neutral-200 group-hover:underline">{post.title}</span>
+            <time
+              datetime={post.publishedAt.toISOString()}
+              class="shrink-0 text-xs font-mono text-neutral-500 dark:text-neutral-400 tabular-nums"
+            >
+              {formatPostDate(post.publishedAt)}
+            </time>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
 </div>
