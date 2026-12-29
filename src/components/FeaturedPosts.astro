@@ -16,13 +16,15 @@ const formatPostDate = (date: Date) =>
       <h2 class="text-sm font-medium text-neutral-500 dark:text-neutral-400">Writing</h2>
       <a
         href={`${BLOG_URL}/posts`}
+        target="_blank"
+        rel="noopener"
         class="text-xs text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors"
       >
         View all →
       </a>
     </div>
   </div>
-  <a class="scroll-animate group block py-3" data-delay="100" href={BLOG_URL}>
+  <a class="scroll-animate group block py-3" data-delay="100" href={BLOG_URL} target="_blank" rel="noopener">
     <p class="text-sm font-medium group-hover:underline">First Principles</p>
     <p class="text-xs text-neutral-500 dark:text-neutral-400">
       Fundamentals that carry across technologies, taken apart until nothing is left to assume.
@@ -32,7 +34,7 @@ const formatPostDate = (date: Date) =>
     <ul class="scroll-animate mt-2" data-delay="150">
       {posts.map((post) => (
         <li>
-          <a href={post.url} class="group flex items-baseline justify-between gap-4 py-2">
+          <a href={post.url} target="_blank" rel="noopener" class="group flex items-baseline justify-between gap-4 py-2">
             <span class="text-sm text-neutral-800 dark:text-neutral-200 group-hover:underline">{post.title}</span>
             <time
               datetime={post.publishedAt.toISOString()}
