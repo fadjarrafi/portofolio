@@ -16,36 +16,6 @@
         "summary": "A story of tragic love and societal pressure in 19th-century Russia, following the aristocrat Anna Karenina as she abandons her husband and son for Count Vronsky, and the parallel story of the landowner Levin searching for meaning and happiness."
     },
     {
-        "id": "the-pragmatic-programmer",
-        "title": "The Pragmatic Programmer",
-        "author": "Andrew Hunt & David Thomas",
-        "type": "book",
-        "topics": [
-            "computer",
-            "programming"
-        ],
-        "status": "reading",
-        "rating": 4,
-        "year": "1999",
-        "isbn": "9780201616224",
-        "goodreads": "https://www.goodreads.com/book/show/4099.The_Pragmatic_Programmer",
-        "summary": " The Pragmatic Programmer cuts through the increasing specialization and technicalities of modern software development to examine the core process taking a requirement and producing working, maintainable code that delights its users."
-    },
-    {
-        "id": "the-subtle-art-of-not-giving-a-fuck",
-        "title": "The Subtle Art of Not Giving a Fuck",
-        "author": "Mark Manson",
-        "type": "book",
-        "topics": [
-            "non-fiction"
-        ],
-        "status": "reading",
-        "year": "2022",
-        "isbn": "9780062457714",
-        "goodreads": "https://www.goodreads.com/book/show/28257707-the-subtle-art-of-not-giving-a-f-ck",
-        "summary": "The Subtle Art of Not Giving a Fuck argues that individuals should seek to find meaning through what they find to be important and only engage in values that they can control."
-    },
-    {
         "id": "re-dan-perempuan",
         "title": "Re: dan Perempuan",
         "author": "Maman Suherman",
@@ -72,7 +42,7 @@
             "psychology",
             "education"
         ],
-        "status": "reading",
+        "status": "completed",
         "year": "2014",
         "cover": "/static/images/on-children.jpg",
         "goodreads": "https://www.goodreads.com/book/show/78823463-on-children",
@@ -80,44 +50,18 @@
         "dateConsumed": "2025-06-02"
     },
     {
-        "id": "thinking-in-systems",
-        "title": "Thinking in Systems",
-        "author": "Donella Meadows",
+        "id": "the-metamorphosis",
+        "title": "The Metamorphosis",
+        "author": "Franz Kafka",
         "type": "book",
         "topics": [
-            "systems-thinking",
-            "complexity"
+            "fiction",
+            "classic"
         ],
         "status": "reading",
-        "rating": 4,
-        "year": "2008",
-        "isbn": "9781603580557",
-        "goodreads": "https://www.goodreads.com/book/show/3828902-thinking-in-systems",
-        "summary": "A primer on understanding and working with complex systems in various domains.",
-        "keyTakeaways": [
-            "Strange loops and self-reference are fundamental to consciousness",
-            "Connections between formal systems, art, and human thought",
-            "The relationship between meaning and form"
-        ]
-    },
-    {
-        "id": "attention-is-all-you-need",
-        "title": "Attention Is All You Need",
-        "author": "Vaswani et al.",
-        "type": "paper",
-        "topics": [
-            "machine-learning",
-            "nlp"
-        ],
-        "status": "completed",
-        "year": "2017",
-        "url": "https://arxiv.org/abs/1706.03762",
-        "summary": "The paper that introduced the Transformer architecture, revolutionizing natural language processing.",
-        "keyTakeaways": [
-            "Self-attention mechanism eliminates need for recurrence",
-            "Parallel processing enables faster training",
-            "Foundation for modern LLMs"
-        ],
-        "dateConsumed": "2023-12-10"
+        "year": "1915",
+        "isbn": "9780393347098",
+        "goodreads": "https://www.goodreads.com/book/show/485894.The_Metamorphosis",
+        "summary": "Travelling salesman Gregor Samsa wakes one morning to find himself transformed into a giant insect, and his family slowly turns away from him as he can no longer provide for them."
     }
 ]
