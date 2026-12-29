@@ -81,7 +81,6 @@ src/
 public/
 └── data/               # Static JSON read at build time
     ├── experiences.json
-    ├── concepts.json
     └── library.json
 ```
 

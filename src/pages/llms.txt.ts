@@ -46,7 +46,7 @@ export async function GET() {
     '## Optional',
     '',
     `- [Full text of case studies and garden notes](${SITE_URL}/llms-full.txt)`,
-    `- [Concepts, a personal lexicon](${SITE_URL}/garden/concepts/)`,
+    `- [Concepts, a personal lexicon](${BLOG_URL}/concepts)`,
     `- [Library, reading notes](${SITE_URL}/garden/library/)`,
     `- [First Principles blog](${BLOG_URL}/posts)`,
     '',

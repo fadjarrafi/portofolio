@@ -4,7 +4,7 @@
 
 The site runs on **Astro 5** with `output: 'static'`. Content lives in **Astro content collections** under `src/content/`, defined and validated with Zod in `src/content/config.ts`. Posts are queried at build time with `getCollection()` from `astro:content` — there is no custom frontmatter parser and no per-section utility module.
 
-There are three collections: `blog` (Writing), `thoughts` (Garden), and `case-studies`. Two Garden sub-sections (Concepts, Library) are data-driven from JSON rather than collections.
+There are three collections: `blog` (Writing), `thoughts` (Garden), and `case-studies`. One Garden sub-section (Library) is data-driven from JSON rather than a collection. Concepts moved to the blog (`https://principle.fadjarrafi.my.id/concepts`) on 2026-12-29; `public/_redirects` sends the old URL there.
 
 ---
 
@@ -68,16 +68,15 @@ Shorter, evolving ideas at different stages of completeness. Same bilingual stru
 
 ---
 
-### Garden — Concepts (`/garden/concepts`) & Library (`/garden/library`)
+### Garden — Library (`/garden/library`)
 
-Not content collections. Each is a single index page that reads a static JSON file at build time with `fs.readFileSync`:
+Not a content collection. It is a single index page that reads a static JSON file at build time with `fs.readFileSync`:
 
 | Section | Page | Data |
 |---|---|---|
-| Concepts | `src/pages/garden/concepts/index.astro` | `public/data/concepts.json` |
 | Library | `src/pages/garden/library/index.astro` | `public/data/library.json` |
 
-There is no `[slug]` route or MDX for these — the JSON is the content.
+There is no `[slug]` route or MDX for it — the JSON is the content.
 
 ---
 
@@ -156,7 +155,6 @@ All frontmatter is validated by the Zod schemas in `src/content/config.ts`. Only
 |---|---|---|
 | Writing post | `/writing/[lang]/[slug]` | `src/pages/writing/[lang]/[slug].astro` |
 | Garden thought | `/garden/thoughts/[lang]/[slug]` | `src/pages/garden/thoughts/[lang]/[slug].astro` |
-| Garden concept | `/garden/concepts` | index only |
 | Garden library | `/garden/library` | index only |
 | Case study | `/case-studies/[slug]` | `src/pages/case-studies/[slug].astro` |
 
