@@ -9,7 +9,7 @@ import { formatDate } from '../../../../utils/format';
 import { calculateReadingTime, getGrowthStage, getRelatedPosts } from '../../../../utils/posts';
 import type { PostType, GrowthStage } from '../../../../utils/posts';
 import YouTube from '../../../../components/YouTube.astro';
-import { personRef, WEBSITE_ID } from '../../../../utils/identity';
+import { breadcrumbNode, personRef, WEBSITE_ID } from '../../../../utils/identity';
 
 export async function getStaticPaths() {
   const entries = await getCollection('thoughts');
@@ -75,6 +75,10 @@ const jsonLd = [
     isPartOf: { '@id': WEBSITE_ID },
     ...(entry.data.topics?.length && { keywords: entry.data.topics.join(', ') }),
   },
+  breadcrumbNode(pageUrl, [
+    ['Thoughts', `${siteUrl}/garden/thoughts/`],
+    [entry.data.title, pageUrl],
+  ]),
 ];
 ---
 

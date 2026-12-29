@@ -29,6 +29,8 @@ repo blog tersebut. Repo ini cukup menjadi sumber kanonis untuk identitas dan ca
 | `@graph` JSON-LD di setiap halaman: `WebSite` + `Person` (`/#person`) | `BaseLayout.astro` (prop `jsonLd`) | Entitas yang konsisten membantu LLM menghubungkan situs, GitHub, LinkedIn, dan blog sebagai satu orang. |
 | `ProfilePage` di beranda | `src/pages/index.astro` | Tipe resmi schema.org untuk halaman profil. |
 | `Article`/`BlogPosting` lengkap: author, publisher, `dateModified`, `mainEntityOfPage`, `inLanguage`, `keywords`, URL dengan `/` | halaman case study dan thoughts | Sinyal kepengarangan dan kesegaran konten. |
+| `BreadcrumbList` (Home → bagian → halaman), lewat `breadcrumbNode()` di `identity.ts` | halaman case study, thoughts, dan `/case-studies/` | Menyamai blog principle dan memberi Google jejak navigasi di hasil penelusuran. |
+| `CollectionPage` + `ItemList` daftar case study | `src/pages/case-studies/index.astro` | Halaman daftar sebelumnya hanya membawa `WebSite` + `Person`. |
 | Byline "By Fadjar Rafi" yang terlihat (`rel="author"`) | halaman case study dan thoughts | Sinyal E-E-A-T harus terlihat juga, tidak cukup hanya di markup. |
 | Field `updated` di schema case study | `src/content/config.ts` | Dipakai untuk `dateModified`, label "Updated", dan `lastmod` sitemap. |
 | `/llms.txt` dan `/llms-full.txt` | `src/pages/llms*.txt.ts` | Peta situs dalam markdown dan teks lengkap tanpa HTML. Dibuat ulang otomatis setiap build. |

@@ -78,3 +78,21 @@ export const websiteNode = {
   inLanguage: 'en',
   publisher: { '@id': PERSON_ID },
 };
+
+/**
+ * BreadcrumbList node. Pass the trail after Home as [name, absolute URL] pairs;
+ * the last pair is the current page.
+ */
+export function breadcrumbNode(pageUrl: string, trail: [string, string][]) {
+  const items: [string, string][] = [['Home', `${SITE_URL}/`], ...trail];
+  return {
+    '@type': 'BreadcrumbList',
+    '@id': `${pageUrl}#breadcrumb`,
+    itemListElement: items.map(([name, item], i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name,
+      item,
+    })),
+  };
+}

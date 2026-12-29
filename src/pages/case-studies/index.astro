@@ -3,14 +3,42 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Nav from '../../components/Nav.astro';
 import { formatDate } from '../../utils/format';
+import { breadcrumbNode, WEBSITE_ID } from '../../utils/identity';
 
 const allStudies = await getCollection('case-studies');
 const studies = allStudies.sort(
   (a, b) => new Date(b.data.publishedAt).getTime() - new Date(a.data.publishedAt).getTime()
 );
+
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') ?? 'https://fadjarrafi.my.id';
+const pageUrl = `${siteUrl}/case-studies/`;
+const description = "Projects I've worked on and the stories behind them.";
+
+const jsonLd = [
+  {
+    '@type': 'CollectionPage',
+    '@id': `${pageUrl}#page`,
+    url: pageUrl,
+    name: 'Case Studies',
+    description,
+    inLanguage: 'en',
+    isPartOf: { '@id': WEBSITE_ID },
+    breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: studies.map((study, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: study.data.title,
+        url: `${siteUrl}/case-studies/${study.id.replace(/\.mdx?$/, '')}/`,
+      })),
+    },
+  },
+  breadcrumbNode(pageUrl, [['Case Studies', pageUrl]]),
+];
 ---
 
-<BaseLayout title="Case Studies" description="Projects I've worked on and the stories behind them.">
+<BaseLayout title="Case Studies" description={description} jsonLd={jsonLd}>
   <Nav />
 
   <section class="min-h-screen pb-16">
