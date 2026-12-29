@@ -5,7 +5,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Nav from '../../components/Nav.astro';
 import { formatDate } from '../../utils/format';
 import { calculateReadingTime } from '../../utils/posts';
-import { personRef, WEBSITE_ID } from '../../utils/identity';
+import { breadcrumbNode, personRef, WEBSITE_ID } from '../../utils/identity';
 
 export async function getStaticPaths() {
   const entries = await getCollection('case-studies');
@@ -41,6 +41,10 @@ const jsonLd = [
     isPartOf: { '@id': WEBSITE_ID },
     ...(entry.data.topics?.length && { keywords: entry.data.topics.join(', ') }),
   },
+  breadcrumbNode(pageUrl, [
+    ['Case Studies', `${siteUrl}/case-studies/`],
+    [entry.data.title, pageUrl],
+  ]),
 ];
 ---
 
