@@ -1,8 +1,10 @@
 ---
+import { BLOG_URL } from '../utils/identity';
+
 const navItems = [
   { path: '/', name: 'home' },
   { path: '/case-studies/', name: 'case' },
-  { path: 'https://principle.fadjarrafi.my.id', name: 'writing' },
+  { path: BLOG_URL, name: 'writing', newTab: true },
   { path: '/garden/thoughts/', name: 'garden' },
 ];
 
@@ -28,11 +30,13 @@ const isActive = (path: string) => {
       id="nav"
     >
       <div class="flex flex-row space-x-0 pr-10">
-        {navItems.map(({ path, name }) => {
+        {navItems.map(({ path, name, newTab }) => {
           const active = isActive(path);
           return (
             <a
               href={path}
+              target={newTab ? '_blank' : undefined}
+              rel={newTab ? 'noopener' : undefined}
               aria-current={active ? 'page' : undefined}
               class={`flex align-middle relative py-1 px-2 m-1 border-b-2 transition-colors ${
                 active

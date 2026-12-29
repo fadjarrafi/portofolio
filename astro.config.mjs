@@ -45,6 +45,21 @@ function buildLastmodMap() {
 
 const lastmodMap = buildLastmodMap();
 
+const BLOG_ORIGIN = 'https://principle.fadjarrafi.my.id';
+
+// Markdown has no syntax for link targets, so links to the First Principles
+// blog get theirs here and open in a new tab like the ones in components.
+function rehypeBlogLinksNewTab() {
+  const visit = (node) => {
+    if (node.tagName === 'a' && String(node.properties?.href ?? '').startsWith(BLOG_ORIGIN)) {
+      node.properties.target = '_blank';
+      node.properties.rel = ['noopener'];
+    }
+    node.children?.forEach(visit);
+  };
+  return visit;
+}
+
 export default defineConfig({
   site: 'https://fadjarrafi.my.id',
   output: 'static',
@@ -53,6 +68,7 @@ export default defineConfig({
       remarkPlugins: [remarkMath, remarkGfm],
       rehypePlugins: [
         rehypeSlug,
+        rehypeBlogLinksNewTab,
         [rehypeKatex, { strict: false, trust: true, output: 'html' }],
       ],
     }),
