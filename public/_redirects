@@ -5,5 +5,12 @@
 /writing/:lang/:slug   https://principle.fadjarrafi.my.id/posts/:slug  301
 /writing               https://principle.fadjarrafi.my.id/posts        301
 /writing/*             https://principle.fadjarrafi.my.id/posts        301
+
+# The concepts lexicon moved to the blog on 2026-12-29. Browsers carry the
+# #concept-<slug> fragment across the redirect, so old deep links still land.
+/garden/concepts/      https://principle.fadjarrafi.my.id/concepts     301
+/garden/concepts       https://principle.fadjarrafi.my.id/concepts     301
+/data/concepts.json    https://principle.fadjarrafi.my.id/concepts     301
+
 # The feed only ever carried writing.
 /rss.xml               https://principle.fadjarrafi.my.id/rss.xml      301
